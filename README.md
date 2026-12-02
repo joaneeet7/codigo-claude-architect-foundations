@@ -29,9 +29,9 @@ git clone https://github.com/joaneeet7/codigo-claude-architect-foundations.git
 
 ## Requisitos
 
-- [Claude Code](https://code.claude.com) instalado y con sesión iniciada.
-- Python 3.10 o superior.
-- Una clave de la API de Claude en la variable `ANTHROPIC_API_KEY` para las prácticas que llaman a la API. Las llamadas consumen créditos.
+- [Claude Code](https://code.claude.com) instalado y con sesión iniciada (plan de pago de Claude o cuenta de la Claude Console).
+- Python 3.10 o superior (el paquete `mcp` no funciona con versiones anteriores).
+- Una clave de la API de Claude para las prácticas que llaman a la API. Las llamadas consumen créditos: unos céntimos por práctica.
 - Git, para la práctica de Claude Code.
 
 ## Autor
