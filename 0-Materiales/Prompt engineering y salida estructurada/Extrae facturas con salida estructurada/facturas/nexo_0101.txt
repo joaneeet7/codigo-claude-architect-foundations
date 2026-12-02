@@ -1,0 +1,19 @@
+FERRETERÍA SOL, S.L.
+NIF: B12345678
+C/ Major 14, 07001 Palma
+
+FACTURA Nº FS-2026-0412
+Fecha de factura: 14/10/2026
+Fecha de vencimiento: 13/11/2026
+Cliente: Nexo Gestoría, S.L.
+
+Concepto                         Cant.   Precio     Importe
+Tornillos inox (caja 100 ud)       10     4,50 €     45,00 €
+Taladro percutor 800 W              1    89,00 €     89,00 €
+Juego de brocas para metal          2    12,00 €     24,00 €
+
+                                   Base imponible:  158,00 €
+                                   IVA 21 %:         33,18 €
+                                   TOTAL:           191,18 €
+
+Forma de pago: transferencia bancaria a ES12 0049 1500 0512 3456 7890

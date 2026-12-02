@@ -1,0 +1,9 @@
+Título: La inteligencia artificial en la última milla
+Entidad: Meridia Consulting (consultora)
+Fecha de publicación: marzo de 2026
+Metodología: estimación a partir de 35 proyectos de optimización de rutas con clientes de Meridia entre 2024 y 2025.
+Nota: documento ficticio creado para la práctica.
+
+Las empresas de reparto que incorporan modelos de inteligencia artificial para planificar rutas y asignar entregas reducen sus costes de reparto en un 15 % de media, según nuestra estimación sobre 35 proyectos con clientes.
+El ahorro procede sobre todo de menos kilómetros recorridos y de menos entregas fallidas.
+Los proyectos con mejores resultados son los de reparto urbano con más de 200 entregas diarias por centro.

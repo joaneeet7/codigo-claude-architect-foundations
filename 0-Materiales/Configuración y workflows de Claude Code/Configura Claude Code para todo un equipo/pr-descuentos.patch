@@ -1,0 +1,29 @@
+diff --git a/frontend/src/components/Cart.tsx b/frontend/src/components/Cart.tsx
+index 0dbb780..27069b0 100644
+--- a/frontend/src/components/Cart.tsx
++++ b/frontend/src/components/Cart.tsx
+@@ -4,8 +4,9 @@ export function cartTotalCents(items: Item[]): number {
+   return items.reduce((sum, i) => sum + i.priceCents * i.qty, 0);
+ }
+ 
+-export function Cart({ items }: { items: Item[] }) {
+-  const total = cartTotalCents(items);
++// discount: descuento del cupón que devuelve getCouponDiscount.
++export function Cart({ items, discount = 0 }: { items: Item[]; discount?: number }) {
++  const total = cartTotalCents(items) - discount;
+   return (
+     <section aria-label="Carrito">
+       <ul>
+diff --git a/src/api/coupons.ts b/src/api/coupons.ts
+new file mode 100644
+index 0000000..28834da
+--- /dev/null
++++ b/src/api/coupons.ts
+@@ -0,0 +1,7 @@
++import { db } from "./db";
++
++/** Devuelve el porcentaje de descuento del cupón (de 0 a 100). */
++export async function getCouponDiscount(code: string): Promise<number> {
++  const rows = await db.query("SELECT percent FROM coupons WHERE code = '" + code + "'");
++  return rows[0].percent;
++}

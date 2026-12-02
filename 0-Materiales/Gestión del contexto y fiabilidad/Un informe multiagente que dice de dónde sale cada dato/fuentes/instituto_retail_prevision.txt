@@ -1,0 +1,8 @@
+Título: Previsión de la demanda con inteligencia artificial en la distribución
+Entidad: Instituto de Estudios del Retail
+Fecha de publicación: mayo de 2026
+Metodología: análisis de 18 cadenas de distribución durante 2025.
+Nota: documento ficticio creado para la práctica.
+
+Las cadenas que usan inteligencia artificial para prever la demanda redujeron las roturas de stock un 20 % de media.
+También redujeron el inventario inmovilizado un 8 %.

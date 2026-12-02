@@ -2,28 +2,38 @@
 
 Código y materiales de las clases prácticas del curso **[Español] Claude Certified Architect - Foundations (CCAR-F)** de Joan Amengual en Udemy.
 
-## Estructura del repositorio
+## Estructura
 
-```
-├── 0-Materiales/      # Archivos de partida que se usan en cada demo
-├── 1-Enunciados/      # Enunciados de los ejercicios prácticos (PDF)
-└── 2-Resultados/      # Resultado final de cada demo
-```
+Cada carpeta se organiza por sección del curso y, dentro, por práctica:
 
-Dentro de `0-Materiales` y `2-Resultados` hay una carpeta por cada dominio del examen:
+- `0-Materiales/<Sección>/<Práctica>/`: el código y los archivos de partida de la práctica.
+- `1-Enunciados/<Sección>/Enunciado - <Práctica>.pdf`: los pasos, los prompts y los comandos de cada práctica.
 
-1. Arquitectura agéntica y orquestación
-2. Diseño de herramientas e integración con MCP
-3. Configuración y workflows de Claude Code
-4. Prompt engineering y salida estructurada
-5. Gestión del contexto y fiabilidad
+| Sección | Práctica |
+|---|---|
+| Arquitectura agéntica y orquestación | Un agente de soporte con reglas que no se saltan |
+| Diseño de herramientas e integración con MCP | Un servidor MCP que el agente entiende |
+| Configuración y workflows de Claude Code | Configura Claude Code para todo un equipo |
+| Prompt engineering y salida estructurada | Extrae facturas con salida estructurada |
+| Gestión del contexto y fiabilidad | Un informe multiagente que dice de dónde sale cada dato |
 
-## Cómo usarlo
+## Cómo usar este repositorio
 
-Clona el repositorio:
+1. Clona el repositorio o descárgalo como ZIP desde el botón **Code**.
+2. Abre en el terminal la carpeta de la práctica dentro de `0-Materiales` y sigue su enunciado.
+3. Sigue la clase en vídeo y usa los archivos como punto de partida.
 
 ```bash
 git clone https://github.com/joaneeet7/codigo-claude-architect-foundations.git
 ```
 
-Después, en cada clase práctica abre la carpeta del dominio correspondiente en `0-Materiales` y sigue el enunciado de `1-Enunciados`. Si quieres comparar tu trabajo con la solución, la tienes en `2-Resultados`.
+## Requisitos
+
+- [Claude Code](https://code.claude.com) instalado y con sesión iniciada.
+- Python 3.10 o superior.
+- Una clave de la API de Claude en la variable `ANTHROPIC_API_KEY` para las prácticas que llaman a la API. Las llamadas consumen créditos.
+- Git, para la práctica de Claude Code.
+
+## Autor
+
+**Joan Amengual** · [BlockStellart](https://blockstellart.com)

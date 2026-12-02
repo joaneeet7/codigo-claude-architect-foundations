@@ -1,0 +1,9 @@
+Título: Barómetro de digitalización del transporte 2025
+Entidad: Asociación Española de Transporte y Logística (AETL)
+Fecha de publicación: octubre de 2025 (datos recogidos en septiembre de 2025)
+Metodología: encuesta a 400 empresas de transporte y logística asociadas.
+Nota: documento ficticio creado para la práctica.
+
+El 38 % de las empresas encuestadas ya usa inteligencia artificial para planificar rutas.
+El 12 % la usa para la previsión de la demanda y el 7 % para la atención al cliente.
+Entre las empresas que todavía no la usan, el motivo más citado es la falta de personal cualificado (54 %).

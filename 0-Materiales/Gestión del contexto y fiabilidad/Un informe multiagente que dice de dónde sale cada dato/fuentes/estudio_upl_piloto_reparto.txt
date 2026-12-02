@@ -1,0 +1,9 @@
+Título: Planificación de rutas con aprendizaje automático: resultados de un piloto
+Entidad: Universidad Politécnica de Levante, Grupo de Investigación en Logística
+Fecha de publicación: junio de 2026
+Metodología: piloto de seis meses con 12 empresas de reparto, comparando cada empresa con su propio periodo anterior.
+Nota: documento ficticio creado para la práctica.
+
+En el piloto, la planificación de rutas con aprendizaje automático redujo los costes de reparto un 9 % de media, con una horquilla entre el 4 % y el 14 % según la empresa.
+Las empresas con flotas pequeñas obtuvieron ahorros menores.
+Los autores advierten de que el resultado es una reducción estimada en un piloto con doce empresas y que no debe extrapolarse a todo el sector sin más estudios.

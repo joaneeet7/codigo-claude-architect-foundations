@@ -1,0 +1,8 @@
+Título: Observatorio de automatización de almacenes. Edición 2023
+Entidad: Observatorio Ibérico de Logística
+Fecha de publicación: febrero de 2024 (datos de 2023)
+Metodología: censo de 310 almacenes de más de 5.000 m².
+Nota: documento ficticio creado para la práctica.
+
+El 22 % de los almacenes censados utiliza robots móviles o sistemas automáticos de preparación de pedidos.
+La automatización se concentra en el comercio electrónico y en la distribución alimentaria.
