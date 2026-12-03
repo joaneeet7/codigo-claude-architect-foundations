@@ -6,16 +6,16 @@ Código y materiales de las clases prácticas del curso **[Español] Claude Cert
 
 Cada carpeta se organiza por sección del curso y, dentro, por práctica:
 
-- `0-Materiales/<Sección>/<Práctica>/`: el código y los archivos de partida de la práctica.
+- `0-Materiales/<Sección>/<carpeta>/`: el código y los archivos de partida de la práctica.
 - `1-Enunciados/<Sección>/Enunciado - <Práctica>.pdf`: los pasos, los prompts y los comandos de cada práctica.
 
-| Sección | Práctica |
-|---|---|
-| Arquitectura agéntica y orquestación | Un agente de soporte con reglas que no se saltan |
-| Diseño de herramientas e integración con MCP | Un servidor MCP que el agente entiende |
-| Configuración y workflows de Claude Code | Configura Claude Code para todo un equipo |
-| Prompt engineering y salida estructurada | Extrae facturas con salida estructurada |
-| Gestión del contexto y fiabilidad | Un informe multiagente que dice de dónde sale cada dato |
+| Sección | Práctica | Carpeta |
+|---|---|---|
+| Arquitectura agéntica y orquestación | Un agente de soporte con reglas que no se saltan | `agente-soporte` |
+| Diseño de herramientas e integración con MCP | Un servidor MCP que el agente entiende | `servidor-mcp` |
+| Configuración y workflows de Claude Code | Configura Claude Code para todo un equipo | `claude-code-equipo` |
+| Prompt engineering y salida estructurada | Extrae facturas con salida estructurada | `extraer-facturas` |
+| Gestión del contexto y fiabilidad | Un informe multiagente que dice de dónde sale cada dato | `informe-multiagente` |
 
 ## Cómo usar este repositorio
 
