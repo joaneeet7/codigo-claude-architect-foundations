@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "lumbre-soporte": {
+      "command": "python",
+      "args": ["servidor_lumbre.py"],
+      "env": { "LUMBRE_API_TOKEN": "${LUMBRE_API_TOKEN}" }
+    }
+  }
+}

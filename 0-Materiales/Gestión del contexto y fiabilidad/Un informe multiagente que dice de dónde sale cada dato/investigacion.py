@@ -1,6 +1,6 @@
-"""Sistema de investigación de Brújula: un coordinador, un subagente de análisis por
-subtema y un subagente de síntesis. Cada subagente es una llamada independiente a
-la API, con su propio contexto: solo sabe lo que el coordinador le pasa en el prompt.
+"""Sistema de investigación de Brújula, una consultora: un coordinador, un subagente
+de análisis por subtema y un subagente de síntesis. Cada subagente es una llamada
+independiente a la API: solo sabe lo que el coordinador le pasa en el prompt.
 
 Uso: python investigacion.py
 Escribe el informe en informe.md. Necesita la variable de entorno ANTHROPIC_API_KEY.
@@ -11,11 +11,10 @@ import anthropic
 
 from repositorio import buscar_documentos, cargar_documento
 
-MODELO = "claude-opus-5-5"
+MODELO = "claude-haiku-5-5"
 ENCARGO = "el impacto de la inteligencia artificial en el sector logístico"
 SUBTEMAS = [
     "costes de reparto",
-    "planificación de rutas",
     "robots en almacenes",
     "previsión de la demanda",
     "reparto con drones en zonas rurales",
@@ -25,7 +24,7 @@ client = anthropic.Anthropic()
 
 
 def preguntar(prompt):
-    response = client.messages.create(model=MODELO, max_tokens=8000,
+    response = client.messages.create(model=MODELO, max_tokens=4000,
                                       messages=[{"role": "user", "content": prompt}])
     return "".join(b.text for b in response.content if b.type == "text")
 
@@ -51,11 +50,11 @@ def subagente_sintesis(resultados):
 def coordinador():
     resultados = []
     for subtema in SUBTEMAS:
-        print(f"Analizando: {subtema}")
-        resultados.append(subagente_analisis(subtema))
-    print("Sintetizando el informe…")
+        resultado = subagente_analisis(subtema)
+        print(f"{subtema}: {resultado['estado']}")
+        resultados.append(resultado)
     Path("informe.md").write_text(subagente_sintesis(resultados), encoding="utf-8")
-    print("Informe guardado en informe.md")
+    print("\nInforme guardado en informe.md")
 
 
 if __name__ == "__main__":

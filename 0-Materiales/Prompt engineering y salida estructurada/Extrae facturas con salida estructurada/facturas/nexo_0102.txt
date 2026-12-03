@@ -1,16 +1,16 @@
-IMPRENTA MARTORELL
-Gràfiques i disseny des de 1987
+TALLERES VIDAL
+Reparación de vehículos industriales
+NIF 43125678K
 
-Factura 2026/1187 — Palma, 3 de noviembre de 2026
+FACTURA  N. 0388          FECHA 05-11-2026
 
-Estimados clientes de Nexo Gestoría:
+DESCRIPCIÓN                              IMPORTE
+Cambio de pastillas de freno            150,00
+Mano de obra (2 h)                       80,00
+Líquido de frenos                        45,00
 
-Les facturamos la impresión de 500 folletos a dos caras para su campaña de la renta, por un importe de 120,00 euros, y media docena de carteles en tamaño A2 a 15,00 euros la unidad, es decir, 90,00 euros.
+BASE IMPONIBLE                          275,00
+IVA 21%                                  57,75
+TOTAL                                   332,75
 
-Base imponible: 210,00 euros. IVA (21 %): 44,10 euros. Total a pagar: 254,10 euros.
-
-El importe se cargará por domiciliación bancaria el 3 de diciembre de 2026.
-
-Gracias por confiar en nosotros.
-——————————————————————————————
-Imprenta Martorell, S.L. · NIF B87654321 · Polígon Son Castelló, nau 8 · 07009 Palma
+Pago: transferencia o domiciliación, como prefiera el cliente.

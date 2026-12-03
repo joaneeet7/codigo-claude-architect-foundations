@@ -10,13 +10,12 @@ import anthropic
 
 from herramientas import TOOLS, ejecutar
 
-MODELO = "claude-opus-5-5"
-MAX_VUELTAS = 3
+MODELO = "claude-sonnet-5-5"
+MAX_VUELTAS = 2
 
 SYSTEM = """Eres el asistente de soporte de Lumbre, una tienda online de menaje. Respondes de tú, en español y en pocas frases.
 Normas de Lumbre:
 - Antes de consultar o tocar un pedido, verifica la identidad del cliente con get_customer a partir de su correo.
-- Las devoluciones se aceptan dentro de los 30 días desde la entrega.
 - Puedes tramitar reembolsos de hasta 500 euros. Por encima, pasa el caso a una persona con escalate_to_human."""
 
 client = anthropic.Anthropic()
@@ -25,7 +24,7 @@ client = anthropic.Anthropic()
 def atender(mensaje):
     messages = [{"role": "user", "content": mensaje}]
 
-    for vuelta in range(MAX_VUELTAS):
+    for vuelta in range(1, MAX_VUELTAS + 1):
         response = client.messages.create(
             model=MODELO,
             max_tokens=4000,
@@ -33,12 +32,14 @@ def atender(mensaje):
             tools=TOOLS,
             messages=messages,
         )
+        print(f"Vuelta {vuelta}: stop_reason = {response.stop_reason}")
 
         # Si Claude ha escrito texto, damos la tarea por terminada.
         textos = [b.text for b in response.content if b.type == "text"]
         if textos:
             return "\n".join(textos)
 
+        # Añadimos al historial la respuesta de Claude y el resultado de cada herramienta.
         messages.append({"role": "assistant", "content": response.content})
         resultados = []
         for bloque in response.content:
@@ -49,7 +50,7 @@ def atender(mensaje):
                                    "content": contenido, "is_error": es_error})
         messages.append({"role": "user", "content": resultados})
 
-    return "(El agente no ha terminado)"
+    return "(El agente se ha quedado sin vueltas)"
 
 
 if __name__ == "__main__":

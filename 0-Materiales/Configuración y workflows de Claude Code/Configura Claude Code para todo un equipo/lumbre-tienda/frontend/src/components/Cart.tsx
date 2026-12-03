@@ -4,8 +4,9 @@ export function cartTotalCents(items: Item[]): number {
   return items.reduce((sum, i) => sum + i.priceCents * i.qty, 0);
 }
 
-export function Cart({ items }: { items: Item[] }) {
-  const total = cartTotalCents(items);
+// discount: descuento del cupón que devuelve getCouponDiscount.
+export function Cart({ items, discount = 0 }: { items: Item[]; discount?: number }) {
+  const total = cartTotalCents(items) - discount;
   return (
     <section aria-label="Carrito">
       <ul>

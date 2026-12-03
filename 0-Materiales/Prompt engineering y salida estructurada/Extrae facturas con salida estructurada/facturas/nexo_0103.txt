@@ -2,7 +2,8 @@ TRANSPORTES RIUS, S.A.
 CIF: A11223344
 
 Factura: TR-26-00931
-Fecha: 28/10/2026
+Fecha: 28 de octubre de 2026
+Vencimiento: 27 de noviembre de 2026
 Cliente: Nexo Gestoría, S.L.
 
 Servicio                                   Uds.   Precio      Importe
@@ -10,6 +11,6 @@ Porte Palma - Barcelona (palet completo)    4    300,00 €   1.200,00 €
 
 Base imponible                                              1.200,00 €
 IVA 21 %                                                      252,00 €
-Total factura                                               1.452,00 €
+Total factura                                               1.425,00 €
 
-Condiciones de pago: según contrato marco vigente.
+Forma de pago: domiciliación bancaria.

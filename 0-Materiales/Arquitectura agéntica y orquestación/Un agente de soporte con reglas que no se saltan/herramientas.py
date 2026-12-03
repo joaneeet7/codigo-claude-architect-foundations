@@ -1,11 +1,7 @@
 """Herramientas del agente de soporte de Lumbre, una tienda online de menaje.
 
 Los datos son de prueba y viven en memoria: no hay base de datos real.
-Las fechas se calculan a partir de hoy para que los plazos siempre cuadren.
 """
-from datetime import date, timedelta
-
-HOY = date.today()
 
 CLIENTES = {
     "marta.garcia@example.com": {"customer_id": "C-1001", "nombre": "Marta García"},
@@ -13,15 +9,12 @@ CLIENTES = {
 }
 
 PEDIDOS = {
-    "LB004471": {"customer_id": "C-1001", "articulo": "Sartén antiadherente 28 cm",
-                 "importe": 34.90, "entregado": HOY - timedelta(days=6)},
-    "LB003980": {"customer_id": "C-1001", "articulo": "Juego de cuchillos de chef",
-                 "importe": 89.00, "entregado": HOY - timedelta(days=45)},
-    "LB004502": {"customer_id": "C-1002", "articulo": "Batería de cocina 8 piezas",
-                 "importe": 640.00, "entregado": HOY - timedelta(days=4),
+    "LB004471": {"customer_id": "C-1001", "articulo": "Sartén antiadherente 28 cm", "importe": 34.90},
+    "LB004502": {"customer_id": "C-1002", "articulo": "Batería de cocina 8 piezas", "importe": 640.00,
                  "nota": "El cobro aparece dos veces por un error de la pasarela de pago."},
 }
 
+# Lo que Claude ve de cada herramienta: nombre, descripción y parámetros.
 TOOLS = [
     {
         "name": "get_customer",
@@ -35,7 +28,7 @@ TOOLS = [
     },
     {
         "name": "lookup_order",
-        "description": "Devuelve el cliente, el artículo, el importe y la fecha de entrega de un pedido "
+        "description": "Devuelve el cliente, el artículo y el importe de un pedido "
                        "a partir de su número (LB seguido de seis cifras).",
         "input_schema": {
             "type": "object",
@@ -45,7 +38,7 @@ TOOLS = [
     },
     {
         "name": "process_refund",
-        "description": "Tramita el reembolso de un pedido entregado hace 30 días o menos.",
+        "description": "Tramita el reembolso de un pedido.",
         "input_schema": {
             "type": "object",
             "properties": {
@@ -79,21 +72,15 @@ def lookup_order(order_id):
     pedido = PEDIDOS.get(order_id.strip().upper())
     if not pedido:
         return f"No existe el pedido {order_id}.", True
-    dias = (HOY - pedido["entregado"]).days
-    texto = (f"Pedido {order_id}: {pedido['articulo']}, {pedido['importe']:.2f} €, "
-             f"cliente {pedido['customer_id']}, entregado hace {dias} días.")
+    texto = f"Pedido {order_id}: {pedido['articulo']}, {pedido['importe']:.2f} €, cliente {pedido['customer_id']}."
     if "nota" in pedido:
         texto += f" Nota: {pedido['nota']}"
     return texto, False
 
 
 def process_refund(order_id, amount, reason):
-    pedido = PEDIDOS.get(order_id.strip().upper())
-    if not pedido:
+    if order_id.strip().upper() not in PEDIDOS:
         return f"No existe el pedido {order_id}.", True
-    dias = (HOY - pedido["entregado"]).days
-    if dias > 30:
-        return f"El pedido se entregó hace {dias} días y el plazo de devolución es de 30.", True
     return f"Reembolso de {amount:.2f} € tramitado para el pedido {order_id}.", False
 
 
@@ -112,6 +99,17 @@ FUNCIONES = {
 }
 
 
+def antes_de_ejecutar(nombre, argumentos):
+    """Se ejecuta antes de cada herramienta, como un hook.
+
+    Devuelve None para dejar pasar la llamada, o un texto con el motivo para bloquearla.
+    """
+    return None  # De momento no bloquea nada.
+
+
 def ejecutar(nombre, argumentos):
-    """Ejecuta la herramienta pedida. Devuelve (texto del resultado, es_error)."""
+    """Ejecuta la herramienta que pide Claude. Devuelve (texto del resultado, es_error)."""
+    motivo = antes_de_ejecutar(nombre, argumentos)
+    if motivo:
+        return f"Llamada bloqueada: {motivo}", True
     return FUNCIONES[nombre](**argumentos)
