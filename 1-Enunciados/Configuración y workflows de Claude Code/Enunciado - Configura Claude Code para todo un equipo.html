@@ -125,6 +125,36 @@ html, body { margin: 0; color: var(--ink); background: #fff; font-family: 'Aveni
 .step .leyenda .t { background: var(--ink); margin-left: 4mm; }
 .step .eq b { display: block; font-size: 26pt; color: var(--accent); line-height: 1; }
 
+/* Mapa: dónde va cada instrucción */
+.step .rp { display: grid; grid-template-columns: 74mm 14mm 1fr; align-items: center; margin: 1mm 0 0 16mm; }
+.step .rp-file { border: 1.2px solid var(--hair); border-radius: 2mm; overflow: hidden; background: #fff; }
+.step .rp-file .tabbar span { font-size: 8pt; }
+.step .rp-sec { margin: 1.8mm 2.5mm; padding: 1.6mm 2.5mm; font-size: 9.5pt; line-height: 1.2; border-left-width: 2.5mm; border-left-style: solid; background: var(--paper); }
+.step .rp-sec small { display: block; font-size: 7.5pt; color: var(--muted); }
+.step .c-ink { border-left-color: var(--ink); }
+.step .c-acc { border-left-color: var(--accent); }
+.step .c-ins { border-left-color: var(--instr); }
+.step .c-out { border-left-color: #c9c2b8; color: var(--muted); background: repeating-linear-gradient(-45deg, #fff, #fff 1.5mm, var(--paper) 1.5mm, var(--paper) 3mm); }
+.step .rp-peso { margin: 2mm 2.5mm 2.5mm; font-size: 8.5pt; color: var(--accent); font-weight: 600; line-height: 1.3; }
+.step .rp-arrow { position: relative; height: 10mm; }
+.step .rp-arrow::before { content: ""; position: absolute; left: 2mm; right: 3.5mm; top: 50%; border-top: 2px solid var(--accent); }
+.step .rp-arrow::after { content: ""; position: absolute; right: 1.5mm; top: 50%; transform: translateY(-50%); border: 2.2mm solid transparent; border-left: 3mm solid var(--accent); border-right: 0; }
+.step .rp-dest { display: flex; flex-direction: column; gap: 2.5mm; }
+.step .rp-row { display: grid; grid-template-columns: 58mm 1fr 17mm; align-items: center; gap: 4mm; background: var(--paper); border-left-width: 2.5mm; border-left-style: solid; padding: 2.6mm 3.5mm; }
+.step .rp-row code { font-family: 'SF Mono', Menlo, monospace; font-size: 10.5pt; font-weight: 600; display: block; }
+.step .rp-row .q { font-size: 8.5pt; color: var(--muted); margin-top: .8mm; line-height: 1.25; }
+.step .rp-when { font-size: 11pt; line-height: 1.25; }
+.step .rp-when b { display: inline-block; font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: #fff; background: var(--ink); padding: .6mm 2mm; border-radius: 1mm; margin-bottom: 1mm; }
+.step .c-acc .rp-when b { background: var(--accent); }
+.step .c-ins .rp-when b { background: var(--instr); }
+.step .c-out .rp-when b { background: #9a948c; }
+.step .rp-when .pth { font-family: 'SF Mono', Menlo, monospace; font-size: 9pt; color: var(--muted); }
+.step .rp-paso { font-size: 7.5pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); text-align: right; }
+.step .rp-ci { display: grid; grid-template-columns: 58mm 1fr 17mm; align-items: center; gap: 4mm; margin: 6mm 0 0 16mm; background: var(--paper); border-top: 1.4px dashed var(--accent); padding: 3mm 3.5mm 3mm 6mm; }
+.step .rp-ci code { font-family: 'SF Mono', Menlo, monospace; font-size: 10.5pt; font-weight: 600; display: block; }
+.step .rp-ci .q { font-size: 8.5pt; color: var(--muted); margin-top: .8mm; }
+.step .rp-ci span { font-size: 11pt; line-height: 1.3; }
+
 @media screen {
   html { background: #e9e5de; }
   body { background: transparent; padding: 8mm 0 2mm; }
@@ -138,7 +168,7 @@ html, body { margin: 0; color: var(--ink); background: #fff; font-family: 'Aveni
   color: var(--muted); cursor: pointer; }
 .copiar:hover { color: var(--accent); border-color: var(--accent); }
 .copiar.ok { color: #fff; background: var(--instr); border-color: var(--instr); }
-</style></head><body><div class="s cover"><div class="top">Ejercicio práctico con Claude</div><div class="main"><div class="bar"></div><h1 class="sec">Configura Claude Code para todo un equipo</h1><div class="sub">El repositorio del equipo de desarrollo de Lumbre</div></div><div class="foot"><span>© BlockStellart · Joan Amengual</span><span></span></div></div><div class="s intro"><div class="box"><div class="in"><div class="label">Configura Claude Code para todo un equipo</div><h2>El repositorio del equipo de desarrollo de Lumbre</h2><p class="caso">El CLAUDE.md del equipo ha crecido sin control: mezcla las normas de todo el repositorio, una preferencia personal y el procedimiento para crear componentes. Lo ordenas con lo que has visto en la sección: reglas por ruta, una skill y una revisión automática.</p><div class="meta"><div class="k">Archivos</div><div>lumbre-tienda/: un repositorio pequeño con una API, un frontend y la infraestructura</div><div class="k">Necesitas</div><div>Claude Code con el modelo por defecto. No hace falta clave de API ni usar git.</div></div><ol><li><span>01</span>Ordenar las instrucciones</li><li><span>02</span>Una skill para crear componentes</li><li><span>03</span>Revisión automática en el pipeline</li></ol></div></div><div class="foot"><span>© BlockStellart · Joan Amengual</span><span>2</span></div></div><div class="s step"><div class="box"><div class="in"><div class="label">Configura Claude Code para todo un equipo</div><div class="head"><div class="n"></div><div><h3>Dónde va cada instrucción</h3><div class="tag">Visión general</div></div></div><p class="txt">Hoy todo está en un único CLAUDE.md que se carga entero en cada sesión. Repartes su contenido según cuándo hace falta.</p><div class="compra" style="grid-template-columns: 1fr 8mm 1fr 8mm 1fr 8mm 1fr"><div class="fase "><em>1</em><b>CLAUDE.md</b><span>lo que vale siempre: se carga en todas las sesiones</span></div><div class="flecha"></div><div class="fase "><em>2</em><b>.claude/rules/</b><span>convenciones de un tipo de archivo: se cargan al tocarlo</span></div><div class="flecha"></div><div class="fase "><em>3</em><b>.claude/skills/</b><span>un procedimiento: se carga al invocarlo</span></div><div class="flecha"></div><div class="fase ok"><em>4</em><b>claude -p</b><span>la revisión del pipeline: usa todo lo anterior, sin nadie delante</span></div></div><ul><li>Paso 01: separas lo común (caja 1) de las reglas por ruta (caja 2).</li><li>Paso 02: conviertes un procedimiento en una skill (caja 3).</li><li>Paso 03: lanzas una revisión automática que aplica esas normas (caja 4).</li></ul></div></div><div class="foot"><span>© BlockStellart · Joan Amengual</span><span>3</span></div></div><div class="s step"><div class="box"><div class="in"><div class="label">Configura Claude Code para todo un equipo</div><div class="head"><div class="n">01</div><div><h3>Ordenar las instrucciones</h3><div class="tag">CLAUDE.md, reglas por ruta y plan mode</div></div></div><p class="txt">CLAUDE.md se carga entero en todas las sesiones. Dejas en él solo lo común y pasas el resto a reglas por ruta.</p><div class="ac terminal"><div class="ah"><em>1</em><b>Abre Claude Code en lumbre-tienda y activa plan mode con Shift+Tab</b><span>Terminal</span></div><pre data-copy="cd lumbre-tienda
+</style></head><body><div class="s cover"><div class="top">Ejercicio práctico con Claude</div><div class="main"><div class="bar"></div><h1 class="sec">Configura Claude Code para todo un equipo</h1><div class="sub">El repositorio del equipo de desarrollo de Lumbre</div></div><div class="foot"><span>© BlockStellart · Joan Amengual</span><span></span></div></div><div class="s intro"><div class="box"><div class="in"><div class="label">Configura Claude Code para todo un equipo</div><h2>El repositorio del equipo de desarrollo de Lumbre</h2><p class="caso">El CLAUDE.md del equipo ha crecido sin control: mezcla las normas de todo el repositorio, una preferencia personal y el procedimiento para crear componentes. Lo ordenas con lo que has visto en la sección: reglas por ruta, una skill y una revisión automática.</p><div class="meta"><div class="k">Archivos</div><div>lumbre-tienda/: un repositorio pequeño con una API, un frontend y la infraestructura</div><div class="k">Necesitas</div><div>Claude Code con el modelo por defecto. No hace falta clave de API ni usar git.</div></div><ol><li><span>01</span>Ordenar las instrucciones</li><li><span>02</span>Una skill para crear componentes</li><li><span>03</span>Revisión automática en el pipeline</li></ol></div></div><div class="foot"><span>© BlockStellart · Joan Amengual</span><span>2</span></div></div><div class="s step"><div class="box"><div class="in"><div class="label">Configura Claude Code para todo un equipo</div><div class="head"><div class="n"></div><div><h3>Dónde va cada instrucción</h3><div class="tag">Visión general · el mapa de la práctica</div></div></div><div class="rp"><div class="rp-file"><div class="tabbar"><i></i><i></i><i></i><span>CLAUDE.md · hoy</span></div><div class="rp-sec c-ink">Qué es el repo y comandos</div><div class="rp-sec c-acc">Convenciones de la API</div><div class="rp-sec c-acc">Normas de testing</div><div class="rp-sec c-acc">Infraestructura (terraform)</div><div class="rp-sec c-out">Preferencias de Ana</div><div class="rp-sec c-ins">Cómo crear un componente</div><div class="rp-peso">Todo se carga en cada sesión, aunque solo toques un archivo de terraform.</div></div><div class="rp-arrow"></div><div class="rp-dest"><div class="rp-row c-ink"><div><code>CLAUDE.md</code><div class="q">Lo que vale para cualquier tarea</div></div><div class="rp-when"><b>Siempre</b><br>Se carga al abrir cada sesión</div><div class="rp-paso">Paso 01</div></div><div class="rp-row c-acc"><div><code>.claude/rules/</code><div class="q">Un archivo por tema: api, testing, terraform</div></div><div class="rp-when"><b>Al tocar sus archivos</b><br><span class="pth">src/api/** · *.test.tsx · terraform/**</span></div><div class="rp-paso">Paso 01</div></div><div class="rp-row c-ins"><div><code>.claude/skills/</code><div class="q">Un procedimiento paso a paso</div></div><div class="rp-when"><b>Al invocarla</b><br><span class="pth">/nuevo-componente StockBadge</span></div><div class="rp-paso">Paso 02</div></div><div class="rp-row c-out"><div><code>Fuera del repo</code><div class="q">Gustos personales, no del equipo</div></div><div class="rp-when"><b>Solo para Ana</b><br>Claude te dirá dónde ponerlo</div><div class="rp-paso">Paso 01</div></div></div></div><div class="rp-ci"><div><code>claude -p</code><div class="q">La revisión del pipeline</div></div><span>No guarda instrucciones: una instancia nueva de Claude revisa el código sin nadie delante y aplica todo lo de arriba.</span><div class="rp-paso">Paso 03</div></div></div></div><div class="foot"><span>© BlockStellart · Joan Amengual</span><span>3</span></div></div><div class="s step"><div class="box"><div class="in"><div class="label">Configura Claude Code para todo un equipo</div><div class="head"><div class="n">01</div><div><h3>Ordenar las instrucciones</h3><div class="tag">CLAUDE.md, reglas por ruta y plan mode</div></div></div><p class="txt">CLAUDE.md se carga entero en todas las sesiones. Dejas en él solo lo común y pasas el resto a reglas por ruta.</p><div class="ac terminal"><div class="ah"><em>1</em><b>Abre Claude Code en lumbre-tienda y activa plan mode con Shift+Tab</b><span>Terminal</span></div><pre data-copy="cd lumbre-tienda
 claude">cd lumbre-tienda
 claude</pre></div><div class="ac claude"><div class="ah"><em>2</em><b>Pide la reorganización</b><span>Claude Code</span></div><pre data-copy="Reorganiza las instrucciones de CLAUDE.md:
 - Deja en CLAUDE.md solo lo que vale para cualquier tarea del repositorio.
@@ -197,5 +227,22 @@ ci/revisar-pr.sh src/api/coupons.ts frontend/src/components/Cart.tsx</pre><p cla
     document.body.style.zoom = Math.min(1, (window.innerWidth - 24) / ancho);
   };
   ajustar(); window.addEventListener('resize', ajustar);
+})();
+(function () {
+  const pasos = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ' ': 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 };
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea, [contenteditable]')) return;
+    if (e.key === ' ' && e.target.closest('button, a')) return;
+    const ss = [...document.querySelectorAll('.s')], mitad = window.innerHeight / 2;
+    const dist = ss.map(s => { const r = s.getBoundingClientRect(); return Math.abs((r.top + r.bottom) / 2 - mitad); });
+    const actual = dist.indexOf(Math.min(...dist));
+    let destino;
+    if (e.key === 'Home') destino = 0;
+    else if (e.key === 'End') destino = ss.length - 1;
+    else if (e.key in pasos) destino = Math.max(0, Math.min(ss.length - 1, actual + pasos[e.key]));
+    else return;
+    e.preventDefault();
+    ss[destino].scrollIntoView({ block: 'center' });
+  });
 })();
 </script></body></html>
