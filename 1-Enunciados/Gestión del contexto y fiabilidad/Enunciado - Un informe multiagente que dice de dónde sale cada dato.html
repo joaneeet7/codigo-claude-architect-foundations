@@ -1,0 +1,207 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Enunciado · Un informe multiagente que dice de dónde sale cada dato</title><style>
+@page { size: 297mm 167.06mm; margin: 0; }
+:root { --ink: #1f1d1a; --muted: #6b665f; --hair: #e3ddd3; --accent: #c15f3c; --paper: #fbf8f3;
+  --instr: #2e6b73; --instr-bg: #eef4f3; }
+* { box-sizing: border-box; font-variant-ligatures: none; }
+html, body { margin: 0; color: var(--ink); background: #fff; font-family: 'Avenir Next', 'Helvetica Neue', sans-serif; }
+.s { width: 297mm; height: 167.06mm; padding: 11mm 16mm 0; display: flex; flex-direction: column;
+  break-after: page; overflow: hidden; position: relative; }
+.box { flex: 1; min-height: 0; overflow: hidden; }
+.in { display: flex; flex-direction: column; }
+.foot { height: 9mm; display: flex; justify-content: space-between; align-items: center;
+  font-size: 7.5pt; color: #9a948c; border-top: 1px solid var(--hair); }
+.label { font-size: 8.5pt; letter-spacing: .2em; text-transform: uppercase; color: var(--accent);
+  font-weight: 600; display: flex; align-items: center; gap: 3mm; }
+.label::before { content: ""; width: 9mm; height: 1.5px; background: var(--accent); }
+.cover { background: var(--paper); padding: 16mm 22mm 0; }
+.cover .top { font-size: 11pt; letter-spacing: .28em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.cover .main { margin: auto 0; }
+.cover .bar { width: 22mm; height: 3mm; background: var(--accent); margin-bottom: 8mm; }
+.cover h1 { font-size: 56pt; line-height: 1.0; letter-spacing: -.025em; font-weight: 700; margin: 0; }
+.cover h1.sec { font-size: 46pt; line-height: 1.05; max-width: 250mm; }
+.cover .sub { font-size: 16pt; line-height: 1.35; color: var(--muted); margin-top: 8mm; max-width: 200mm; }
+.intro { background: var(--paper); }
+.intro h2 { font-size: 34pt; line-height: 1.05; letter-spacing: -.015em; font-weight: 700; margin: 4mm 0 4mm; }
+.intro .caso { font-size: 15pt; line-height: 1.4; color: var(--muted); margin: 0 0 7mm; max-width: 230mm; }
+.intro .meta { display: grid; grid-template-columns: 30mm 1fr; border-top: 1.4px solid var(--ink); font-size: 11pt; }
+.intro .meta div { padding: 2.2mm 0; border-bottom: 1px solid var(--hair); }
+.intro .meta .k { font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding-top: 3mm; }
+.intro ol { list-style: none; margin: 7mm 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6mm; }
+.intro li { border-top: 2px solid var(--accent); padding-top: 2.5mm; font-size: 11.5pt; font-weight: 600; line-height: 1.3; }
+.intro li span { display: block; color: var(--accent); font-size: 10pt; margin-bottom: 1mm; }
+.step .head { display: grid; grid-template-columns: 16mm 1fr; align-items: baseline; margin: 3mm 0 3mm; }
+.step .n { font-size: 26pt; font-weight: 700; color: var(--accent); line-height: 1; }
+.step h3 { font-size: 22pt; font-weight: 700; line-height: 1.1; margin: 0; letter-spacing: -.01em; }
+.step .tag { font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 1.5mm; }
+.step .txt { font-size: 14pt; line-height: 1.4; margin: 0 0 3mm 16mm; }
+.step ul { margin: 0 0 3mm 16mm; padding-left: 6mm; font-size: 13pt; line-height: 1.35; }
+.step li { margin: .8mm 0; }
+.step .pp { display: grid; grid-template-columns: 16mm 1fr; align-items: start; margin-bottom: 4mm; }
+.step .pl { font-size: 8.5pt; font-weight: 700; color: var(--accent); padding-top: 4.2mm; white-space: nowrap; }
+.step .pp pre { margin: 0; }
+.step pre { font-family: 'SF Mono', Menlo, monospace; font-size: 10.5pt; line-height: 1.6; white-space: pre-wrap;
+  background: var(--paper); border-left: 2.5px solid var(--accent); padding: 4mm 5mm; margin: 0 0 4mm 16mm; }
+.step .ib { margin: 0 0 4mm 16mm; }
+.step .il { font-size: 8.5pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--instr); margin-bottom: 1.5mm; }
+.step .ib pre { margin: 0; background: var(--instr-bg); border-left-color: var(--instr); }
+.step .cvs { display: grid; grid-template-columns: 1fr 26mm 1fr; align-items: center; gap: 4mm; margin: 0 0 4mm 16mm; }
+.step .cv { background: var(--paper); border-top: 2px solid var(--accent); padding: 2.5mm 4mm; }
+.step .cvh { font-size: 12pt; font-weight: 700; margin-bottom: 1.5mm; }
+.step .cvh span { font-size: 8pt; letter-spacing: .14em; color: var(--accent); margin-right: 3mm; }
+.step .cv table { border-collapse: collapse; font-size: 9.5pt; width: 100%; }
+.step .cv td { padding: .7mm 0; border-bottom: 1px solid var(--hair); }
+.step .cv td:first-child { color: var(--muted); width: 28mm; }
+.step .eq { text-align: center; font-size: 8.5pt; color: var(--muted); line-height: 1.3; }
+.step .hub { display: grid; grid-template-columns: 1fr 32mm 1fr 32mm 1fr; align-items: center; margin: 14mm 0 4mm 16mm; }
+.step .app { background: var(--paper); border: 1.4px solid var(--hair); border-top: 3px solid var(--ink); height: 36mm;
+  display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.step .app b { display: block; font-size: 19pt; line-height: 1.1; white-space: nowrap; }
+.step .app span { display: block; font-size: 10pt; color: var(--muted); margin-top: 1.5mm; letter-spacing: .04em; }
+.step .app.core { background: var(--accent); border-color: var(--accent); color: #fff; height: 44mm; }
+.step .app.core span { color: #fbe9e1; }
+.step .link { position: relative; height: 12mm; }
+.step .link::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed var(--accent); }
+.step .link span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #fff;
+  padding: 0 2mm; font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.step .inv { display: grid; grid-template-columns: 34mm 14mm 70mm 14mm 1fr; align-items: center; margin: 2mm 0 5mm 16mm; }
+.step .inv .app.core { height: 30mm; }
+.step .fan { position: relative; height: 40mm; }
+.step .fan i { position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed var(--accent); transform-origin: left center; }
+.step .fan i:nth-child(1) { transform: rotate(-38deg); width: 125%; }
+.step .fan i:nth-child(3) { transform: rotate(38deg); width: 125%; }
+.step .fan.in i { transform-origin: right center; left: auto; right: 0; }
+.step .fan.in i:nth-child(1) { transform: rotate(38deg); }
+.step .fan.in i:nth-child(3) { transform: rotate(-38deg); }
+.step .tabs { display: flex; flex-direction: column; gap: 2.5mm; }
+.step .tab { background: #fff; border: 1.2px solid var(--hair); border-radius: 2mm; overflow: hidden; }
+.step .tabbar { background: var(--paper); border-bottom: 1px solid var(--hair); padding: 1mm 2mm; display: flex; align-items: center; gap: 1mm; }
+.step .tabbar i { width: 1.6mm; height: 1.6mm; border-radius: 50%; background: var(--hair); }
+.step .tabbar span { margin-left: 2mm; font-family: 'SF Mono', Menlo, monospace; font-size: 7pt; color: var(--muted); }
+.step .tab b { display: block; padding: 1.6mm 3mm; font-size: 10.5pt; }
+.step .tabla { border-top: 3px solid var(--ink); background: var(--paper); padding: 2.5mm 3mm; font-size: 8.5pt; }
+.step .tabla .th { font-weight: 700; font-size: 10.5pt; margin-bottom: 1.5mm; }
+.step .tabla .tr { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 2mm; align-items: center; padding: 1.2mm 0; border-bottom: 1px solid var(--hair); }
+.step .tabla .tr:nth-child(2) span { color: var(--muted); font-size: 7.5pt; letter-spacing: .06em; text-transform: uppercase; }
+.step .tabla .tr i { height: 2mm; border-radius: 1mm; background: #e6d3c8; }
+.step .compra { display: grid; grid-template-columns: 1fr 8mm 1fr 8mm 1fr 8mm 1.15fr 8mm 1fr; align-items: stretch; margin: 6mm 0 3mm 16mm; }
+.step .compra.c4 { grid-template-columns: 1fr 8mm 1fr 8mm 1fr 8mm 1fr; margin-top: 4mm; }
+.step .fase { background: var(--paper); border-top: 3px solid var(--accent); padding: 3mm 3mm 3.5mm; min-height: 26mm; }
+.step .fase em { display: block; font-style: normal; font-weight: 700; font-size: 15pt; color: var(--accent); line-height: 1; margin-bottom: 2mm; }
+.step .fase b { font-size: 11.5pt; line-height: 1.25; display: block; }
+.step .fase span { display: block; font-size: 10pt; line-height: 1.3; color: var(--muted); margin-top: 1.5mm; }
+.step .fase.stop span { color: #d9d4cc; }
+.step .compra { margin-bottom: 6mm; }
+.step .fase.stop { background: var(--ink); border-top-color: var(--ink); color: #fff; }
+.step .fase.stop em { color: #f0b49c; }
+.step .fase.ok { border-top-color: var(--instr); }
+.step .fase.ok em { color: var(--instr); }
+.step .flecha { position: relative; }
+.step .flecha::before { content: ""; position: absolute; left: 1mm; right: 2mm; top: 50%; border-top: 2px solid var(--accent); }
+.step .flecha::after { content: ""; position: absolute; right: 1mm; top: 50%; transform: translateY(-50%); border: 1.6mm solid transparent; border-left: 2mm solid var(--accent); border-right: 0; }
+.step .vent { display: grid; grid-template-columns: 1fr 1.25fr; gap: 7mm; margin: 2mm 0 5mm 16mm; }
+.step .v { background: var(--paper); border-top: 3px solid var(--accent); padding: 4mm 5mm; display: flex; flex-direction: column; }
+.step .v.t { background: var(--instr-bg); border-top-color: var(--instr); }
+.step .vh { font-size: 9pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.step .v.t .vh, .step .v.t .vk { color: var(--instr); }
+.step .v p { font-size: 12.5pt; line-height: 1.35; margin: 2mm 0 3mm; }
+.step .v pre { margin: 0 0 auto; background: #fff; border-left: 0; padding: 3mm 4mm; }
+.step .v .vk { font-size: 11pt; font-weight: 600; color: var(--accent); margin: 3mm 0 0; }
+.step .ac { margin: 0 0 4mm 16mm; }
+.step .ah { display: flex; align-items: center; gap: 3mm; margin-bottom: 1.8mm; }
+.step .ah em { font-style: normal; font-weight: 700; font-size: 10pt; color: #fff; background: var(--accent);
+  width: 6mm; height: 6mm; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; }
+.step .ah b { font-size: 13pt; }
+.step .ah span { font-size: 8pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent);
+  margin-left: auto; white-space: nowrap; }
+.step .ac pre { margin: 0; }
+.step .ac.terminal em { background: var(--instr); }
+.step .ac.terminal span { color: var(--instr); }
+.step .ac.terminal pre { background: var(--instr-bg); border-left-color: var(--instr); }
+.step .an { font-size: 12pt; line-height: 1.35; color: var(--muted); margin: 1.5mm 0 0; }
+.step .leyenda { margin: 0 0 4mm 16mm; font-size: 8.5pt; color: var(--muted); display: flex; align-items: center; gap: 2mm; }
+.step .leyenda span { width: 3mm; height: 3mm; display: inline-block; }
+.step .leyenda .c { background: var(--accent); }
+.step .leyenda .t { background: var(--ink); margin-left: 4mm; }
+.step .eq b { display: block; font-size: 26pt; color: var(--accent); line-height: 1; }
+
+@media screen {
+  html { background: #e9e5de; }
+  body { background: transparent; padding: 8mm 0 2mm; }
+  .s { margin: 0 auto 8mm; box-shadow: 0 1px 8px rgba(0,0,0,.12); background: #fff; }
+  .s.cover, .s.intro { background: var(--paper); }
+  pre[data-copy] { position: relative; padding-right: 17mm !important; }
+}
+@media print { .copiar { display: none; } }
+.copiar { position: absolute; top: 2mm; right: 2mm; font: 600 7pt 'Avenir Next', 'Helvetica Neue', sans-serif;
+  letter-spacing: .04em; padding: .8mm 2mm; border: 1px solid var(--hair); border-radius: 1mm; background: #fff;
+  color: var(--muted); cursor: pointer; }
+.copiar:hover { color: var(--accent); border-color: var(--accent); }
+.copiar.ok { color: #fff; background: var(--instr); border-color: var(--instr); }
+</style></head><body><div class="s cover"><div class="top">Ejercicio práctico con Claude</div><div class="main"><div class="bar"></div><h1 class="sec">Un informe multiagente que dice de dónde sale cada dato</h1><div class="sub">Un informe de investigación que se puede comprobar</div></div><div class="foot"><span>© BlockStellart · Joan Amengual</span><span></span></div></div><div class="s intro"><div class="box"><div class="in"><div class="label">Un informe multiagente que dice de dónde sale cada dato</div><h2>Un informe de investigación que se puede comprobar</h2><p class="caso">El sistema multiagente de Brújula, una consultora, analiza cuatro subtemas y escribe un informe sobre la inteligencia artificial en la logística. El informe suena seguro, pero no dice de dónde sale cada cifra, esconde un documento que no se pudo leer y mezcla datos que no coinciden.</p><div class="meta"><div class="k">Archivos</div><div>investigacion.py (el coordinador y los subagentes), repositorio.py (los documentos, con un fallo simulado), fuentes/ y requirements.txt</div><div class="k">Necesitas</div><div>Claude Code, Python 3.10 o superior y una clave de la API de Claude. La práctica consume unos céntimos.</div><div class="k">Modelo</div><div>Todos los subagentes usan claude-haiku-5-5.</div></div><ol><li><span>01</span>Preparar las dos ventanas</li><li><span>02</span>Cada afirmación con su fuente</li><li><span>03</span>Fallos que no se callan</li><li><span>04</span>Un informe que dice lo que sabe y lo que no</li></ol></div></div><div class="foot"><span>© BlockStellart · Joan Amengual</span><span>2</span></div></div><div class="s step"><div class="box"><div class="in"><div class="label">Un informe multiagente que dice de dónde sale cada dato</div><div class="head"><div class="n"></div><div><h3>Cómo viaja la información</h3><div class="tag">Visión general</div></div></div><p class="txt">Cada subagente es una llamada independiente a Claude: solo sabe lo que le pasan. Lo que no viaja de una caja a la siguiente, se pierde.</p><div class="compra" style="grid-template-columns: 1fr 8mm 1fr 8mm 1fr 8mm 1fr 8mm 1fr"><div class="fase "><em>1</em><b>Coordinador</b><span>reparte cuatro subtemas</span></div><div class="flecha"></div><div class="fase "><em>2</em><b>Análisis</b><span>un subagente por subtema lee sus documentos</span></div><div class="flecha"></div><div class="fase stop"><em>3</em><b>Lo que devuelve</b><span>hallazgos con su fuente y un estado</span></div><div class="flecha"></div><div class="fase stop"><em>4</em><b>Síntesis</b><span>escribe con lo que recibe y dice lo que falta</span></div><div class="flecha"></div><div class="fase ok"><em>5</em><b>informe.md</b></div></div><ul><li>Paso 02: la fuente y la fecha viajan con cada afirmación (caja 3).</li><li>Paso 03: un fallo y un resultado vacío se cuentan, y no se confunden (caja 3).</li><li>Paso 04: la síntesis muestra los desacuerdos y lo que no pudo cubrir (caja 4).</li></ul></div></div><div class="foot"><span>© BlockStellart · Joan Amengual</span><span>3</span></div></div><div class="s step"><div class="box"><div class="in"><div class="label">Un informe multiagente que dice de dónde sale cada dato</div><div class="head"><div class="n">01</div><div><h3>Preparar las dos ventanas</h3><div class="tag">Claude Code y la API</div></div></div><p class="txt">En esta práctica hay dos programas distintos y cada uno va en su ventana de terminal. Abre las dos en la carpeta de la práctica.</p><div class="vent"><div class="v "><div class="vh">Ventana 1 · Claude Code</div><p>Tu ayudante para programar. Aquí escribes los prompts y Claude Code cambia el código.</p><pre data-copy="claude">claude</pre><p class="vk">Funciona con tu suscripción: no necesita la clave.</p></div><div class="v t"><div class="vh">Ventana 2 · Terminal</div><p>Aquí ejecutas el sistema de investigación para ver el informe después de cada cambio.</p><pre data-copy="python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+export ANTHROPIC_API_KEY=&quot;tu-clave&quot;">python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+export ANTHROPIC_API_KEY=&quot;tu-clave&quot;</pre><p class="vk">El script llama a la API de Claude: por eso necesita la clave.</p></div></div><ul><li>Define la clave solo en la ventana 2. Si Claude Code la encuentra en la suya, te ofrecerá usarla en lugar de tu suscripción.</li><li>En los pasos siguientes, cada acción indica en qué ventana se hace.</li></ul></div></div><div class="foot"><span>© BlockStellart · Joan Amengual</span><span>4</span></div></div><div class="s step"><div class="box"><div class="in"><div class="label">Un informe multiagente que dice de dónde sale cada dato</div><div class="head"><div class="n">02</div><div><h3>Cada afirmación con su fuente</h3><div class="tag">Procedencia de la información</div></div></div><p class="txt">Cada subagente resume, y en cada resumen se pierde quién dijo qué. Haces que la fuente viaje pegada a cada afirmación.</p><div class="ac terminal"><div class="ah"><em>1</em><b>Ejecuta el sistema tal cual</b><span>Ventana 2 · Terminal</span></div><pre data-copy="python investigacion.py">python investigacion.py</pre><p class="an">Abre informe.md y busca una cifra: ¿puedes saber de qué documento sale y de qué fecha es?</p></div><div class="ac claude"><div class="ah"><em>2</em><b>Pide hallazgos con su fuente</b><span>Ventana 1 · Claude Code</span></div><pre data-copy="El subagente de análisis devuelve un párrafo y la síntesis no sabe de dónde sale cada cifra.
+Haz que el análisis devuelva hallazgos estructurados con una herramienta registrar_hallazgos, forzada con tool_choice: cada hallazgo con la afirmación, el documento, la entidad, la fecha de los datos y el extracto literal.
+Pasa a la síntesis los hallazgos completos y pídele que cite el documento y la fecha en cada afirmación.
+No cambies repositorio.py.">El subagente de análisis devuelve un párrafo y la síntesis no sabe de dónde sale cada cifra.
+
+Haz que el análisis devuelva hallazgos estructurados con una herramienta registrar_hallazgos, forzada con tool_choice: cada hallazgo con la afirmación, el documento, la entidad, la fecha de los datos y el extracto literal.
+
+Pasa a la síntesis los hallazgos completos y pídele que cite el documento y la fecha en cada afirmación.
+
+No cambies repositorio.py.</pre></div><div class="ac terminal"><div class="ah"><em>3</em><b>Vuelve a ejecutarlo</b><span>Ventana 2 · Terminal</span></div><p class="an">Ahora cada cifra de informe.md lleva su documento y su fecha.</p></div></div></div><div class="foot"><span>© BlockStellart · Joan Amengual</span><span>5</span></div></div><div class="s step"><div class="box"><div class="in"><div class="label">Un informe multiagente que dice de dónde sale cada dato</div><div class="head"><div class="n">03</div><div><h3>Fallos que no se callan</h3><div class="tag">Fallo de acceso o resultado vacío</div></div></div><p class="txt">La terminal dice «ok» en los cuatro subtemas, pero un documento no se pudo leer y de otro subtema no hay nada publicado. Son dos situaciones distintas, y ninguna es «ok».</p><div class="ac claude"><div class="ah"><em>1</em><b>Pide un estado por subtema</b><span>Ventana 1 · Claude Code</span></div><pre data-copy="El subagente de análisis ignora los documentos que fallan y devuelve «ok» siempre.
+Haz que devuelva un estado: completo, parcial (con los documentos que han fallado y el motivo) o sin_resultados, que es cuando la búsqueda funciona pero no hay documentos.
+Que el coordinador imprima el estado de cada subtema y pase esos estados a la síntesis.">El subagente de análisis ignora los documentos que fallan y devuelve «ok» siempre.
+
+Haz que devuelva un estado: completo, parcial (con los documentos que han fallado y el motivo) o sin_resultados, que es cuando la búsqueda funciona pero no hay documentos.
+
+Que el coordinador imprima el estado de cada subtema y pase esos estados a la síntesis.</pre></div><div class="ac terminal"><div class="ah"><em>2</em><b>Vuelve a ejecutarlo</b><span>Ventana 2 · Terminal</span></div><pre data-copy="python investigacion.py">python investigacion.py</pre><p class="an">Previsión de la demanda sale como parcial, con el documento que no respondió. Drones en zonas rurales sale como sin_resultados: no es un error, es un hallazgo.</p></div></div></div><div class="foot"><span>© BlockStellart · Joan Amengual</span><span>6</span></div></div><div class="s step"><div class="box"><div class="in"><div class="label">Un informe multiagente que dice de dónde sale cada dato</div><div class="head"><div class="n">04</div><div><h3>Un informe que dice lo que sabe y lo que no</h3><div class="tag">Conflictos, fechas y cobertura</div></div></div><p class="txt">Dos fuentes dan cifras distintas de ahorro en el reparto, y dos ediciones de un observatorio dan cifras distintas de robots. La síntesis no debe elegir una ni hacer la media.</p><div class="ac claude"><div class="ah"><em>1</em><b>Pide las reglas de la síntesis</b><span>Ventana 1 · Claude Code</span></div><pre data-copy="Reescribe el prompt de la síntesis con estas reglas:
+- Si dos fuentes dan cifras distintas, presenta las dos con su fuente, sin elegir ni hacer la media.
+- Si la diferencia se explica por la fecha de los datos, preséntala como una evolución.
+- Termina con una sección «Cobertura»: qué subtemas están completos, cuáles son parciales y por qué, y de cuáles no hay nada publicado.">Reescribe el prompt de la síntesis con estas reglas:
+- Si dos fuentes dan cifras distintas, presenta las dos con su fuente, sin elegir ni hacer la media.
+- Si la diferencia se explica por la fecha de los datos, preséntala como una evolución.
+- Termina con una sección «Cobertura»: qué subtemas están completos, cuáles son parciales y por qué, y de cuáles no hay nada publicado.</pre></div><div class="ac terminal"><div class="ah"><em>2</em><b>Vuelve a ejecutarlo</b><span>Ventana 2 · Terminal</span></div><pre data-copy="python investigacion.py">python investigacion.py</pre><p class="an">Busca en informe.md el 15 % y el 9 % de ahorro en el reparto, y el 22 % y el 35 % de almacenes con robots. Después lee la sección de cobertura.</p></div></div></div><div class="foot"><span>© BlockStellart · Joan Amengual</span><span>7</span></div></div><script>
+(function () {
+  function copiar(texto) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(texto);
+    const ta = document.createElement('textarea');
+    ta.value = texto; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand('copy'); ta.remove();
+    return ok ? Promise.resolve() : Promise.reject();
+  }
+  document.querySelectorAll('pre[data-copy]').forEach(p => {
+    const b = document.createElement('button');
+    b.className = 'copiar'; b.type = 'button'; b.textContent = 'Copiar';
+    b.addEventListener('click', () => copiar(p.dataset.copy).then(() => {
+      b.textContent = 'Copiado'; b.classList.add('ok');
+      setTimeout(() => { b.textContent = 'Copiar'; b.classList.remove('ok'); }, 1500);
+    }, () => { b.textContent = 'Error'; }));
+    p.appendChild(b);
+  });
+})();
+
+(function () {
+  let zmin = 1, fits = true;
+  document.querySelectorAll('.box').forEach(b => {
+    const inner = b.firstElementChild, over = () => inner.getBoundingClientRect().height > b.clientHeight + 0.5;
+    let z = 1;
+    while (over() && z > 0.5) { z = +(z - 0.01).toFixed(2); inner.style.zoom = z; }
+    fits = fits && !over(); zmin = Math.min(zmin, z);
+  });
+  document.body.dataset.zoom = zmin; document.body.dataset.fits = fits;
+})();
+
+(function () {
+  const ajustar = () => {
+    const ancho = document.querySelector('.s').offsetWidth;
+    document.body.style.zoom = Math.min(1, (window.innerWidth - 24) / ancho);
+  };
+  ajustar(); window.addEventListener('resize', ajustar);
+})();
+</script></body></html>

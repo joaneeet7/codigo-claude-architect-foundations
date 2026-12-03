@@ -7,7 +7,7 @@ Código y materiales de las clases prácticas del curso **[Español] Claude Cert
 Cada carpeta se organiza por sección del curso y, dentro, por práctica:
 
 - `0-Materiales/<Sección>/<carpeta>/`: el código y los archivos de partida de la práctica.
-- `1-Enunciados/<Sección>/Enunciado - <Práctica>.pdf`: los pasos, los prompts y los comandos de cada práctica.
+- `1-Enunciados/<Sección>/Enunciado - <Práctica>.html`: los pasos, los prompts y los comandos de cada práctica. Se abre en el navegador y cada prompt o comando tiene un botón **Copiar** que lo copia tal cual, sin cortes de línea.
 
 | Sección | Práctica | Carpeta |
 |---|---|---|
