@@ -13,7 +13,7 @@ Cada carpeta se organiza por sección del curso y, dentro, por práctica:
 |---|---|---|
 | Arquitectura agéntica y orquestación | Un agente de soporte con reglas que no se saltan | `agente-soporte` |
 | Diseño de herramientas e integración con MCP | Un servidor MCP que el agente entiende | `servidor-mcp` |
-| Configuración y workflows de Claude Code | Configura Claude Code para todo un equipo | `claude-code-equipo` |
+| Configuración y workflows de Claude Code | Configura Claude Code para todo un equipo | `lumbre-tienda` |
 | Prompt engineering y salida estructurada | Extrae facturas con salida estructurada | `extraer-facturas` |
 | Gestión del contexto y fiabilidad | Un informe multiagente que dice de dónde sale cada dato | `informe-multiagente` |
 
